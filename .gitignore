@@ -1,0 +1,14 @@
+# Blender outputs (regenerate with: blender -b -P sc_build.py -- preview 00_none)
+*.blend
+*.blend1
+__pycache__/
+*.log
+# downloaded assets: regenerate with python3 fetch_assets.py + sc_assets.py
+assets/
+# raw GIS downloads (gis/site.json + landcover.json are the processed, committed versions)
+gis/*.geojson
+gis/landcover_preview.png
+# full-resolution renders are large; previews are committed
+renders/[0-9]*.png
+_v1/
+.DS_Store

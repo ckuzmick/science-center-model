@@ -1,0 +1,20 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0d0f12; color: #f2efe8;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.game-root, .game-canvas { position: fixed; inset: 0; }
+.game-canvas canvas { display: block; }
+.crosshair { position: fixed; left: 50%; top: 50%; width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: rgba(255,255,255,0.8); box-shadow: 0 0 2px #000; pointer-events: none; }
+.hud { position: fixed; left: 14px; bottom: 12px; font: 12px/1.5 ui-monospace, Menlo, monospace;
+  color: #fff; text-shadow: 0 1px 2px #000; pointer-events: none; }
+.overlay { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(10, 12, 16, 0.55); backdrop-filter: blur(3px); cursor: pointer; }
+.panel { min-width: 320px; padding: 28px 32px; border-radius: 10px; background: rgba(20, 22, 26, 0.88);
+  border: 1px solid rgba(255,255,255,0.1); }
+.panel h1 { font-size: 22px; font-weight: 600; letter-spacing: 0.01em; }
+.panel .sub { margin: 4px 0 18px; font-size: 13px; color: #a9a59c; }
+.panel .start { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: #ffd58a; }
+.panel table { font-size: 13px; border-spacing: 0 4px; }
+.panel td:first-child { padding-right: 18px; font-family: ui-monospace, Menlo, monospace; color: #ffd58a; }
+.bar { width: 100%; height: 6px; border-radius: 3px; background: #2b2e34; overflow: hidden; margin-bottom: 10px; }
+.bar div { height: 100%; background: #ffd58a; transition: width 0.2s; }
