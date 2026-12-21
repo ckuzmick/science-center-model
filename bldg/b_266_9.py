@@ -1,3 +1,4 @@
+import sc_site_v1
 """266-9: Pierce Hall (1901, Shepley Rutan & Coolidge), 29 Oxford St, north of the Science Center.
 Four-storey Georgian-Revival red brick lab/classroom block: granite water table, limestone belt courses,
 rusticated limestone quoins, stone sills and flat lintels, 2-over-2 sash, entrance with stone surround,
@@ -52,7 +53,7 @@ def build(B, r, P, He, Ht):
     zc = He - 1.10
     for i, (F, L) in enumerate(edges):
         if L < 0.05: continue
-        sc_site.facade(B, F, L, zc, WALL, "brick", rnd, detail=L > 2.5, entrance=(i == ent))
+        sc_site_v1.facade(B, F, L, zc, WALL, "brick", rnd, detail=L > 2.5, entrance=(i == ent))
         B.poly(WALL, [F.p(0, 0, zc), F.p(L, 0, zc), F.p(L, 0, He), F.p(0, 0, He)])
         if L > 1.0: _cornice(B, F, L, He)
         if L > 6.0: _quoins(B, F, L, zc)

@@ -1,3 +1,4 @@
+import sc_site_v1
 """266-10: Hastings Hall (Harvard Law School dormitory, Cabot & Chandler 1888), Mass Ave / Everett St.
 Richardsonian Romanesque: red brick over a rock-faced brownstone base, brownstone belt courses, sills and lintels,
 2-over-2 sash, corbelled brick eave with brownstone cap, steep slate hip roof with shed dormers, tall brick chimneys,
@@ -71,7 +72,7 @@ def build(B, r, P, He, Ht):
     front = max(range(n), key=lambda i: edges[i][1])
     for i, (F, L) in enumerate(edges):
         if L < 0.05: continue
-        sc_site.facade(B, F, L, He - 1.30, WALL, "brick", rnd, detail=L > 2.5)
+        sc_site_v1.facade(B, F, L, He - 1.30, WALL, "brick", rnd, detail=L > 2.5)
         B.poly(WALL, [F.p(0, 0, He - 1.30), F.p(L, 0, He - 1.30), F.p(L, 0, He), F.p(0, 0, He)])
         if L > 1.0:
             _eave(B, F, L, He)

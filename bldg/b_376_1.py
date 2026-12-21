@@ -1,3 +1,4 @@
+import sc_site_v1
 """376-1: Harvard Square commercial block (Brattle / Church St area), approx. 1920s five-storey brick
 office-retail building with a rounded street corner. Ground-floor shopfronts with awnings, brick upper storeys with
 cast-stone sills/lintels and 1-over-1 sash, stone belt course over the shops, bracketed sheet-metal cornice, coped
@@ -68,7 +69,7 @@ def _upper(B, F, L, He, W):
 def _ground(B, F, L, W, rnd):
     if L < 3.0:
         B.poly(W, [F.p(0, 0, 0), F.p(L, 0, 0), F.p(L, 0, ZS), F.p(0, 0, ZS)]); return
-    zt = sc_site.shopfront(B, F, L, W, rnd)
+    zt = sc_site_v1.shopfront(B, F, L, W, rnd)
     if zt < ZS: B.poly(W, [F.p(0, 0, zt), F.p(L, 0, zt), F.p(L, 0, ZS), F.p(0, 0, ZS)])
 
 

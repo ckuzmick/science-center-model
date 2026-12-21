@@ -1,3 +1,4 @@
+import sc_site_v1
 """318-36: Neo-Georgian two-storey brick block with projecting end pavilions (Bow/Plympton St area, south of the Square).
 Flemish-bond red brick, granite water table, limestone belt course, 6-over-6 sash with stone sills & splayed lintels,
 white modillion cornice, slate hipped roof with cross-hipped pavilions, shed dormers, end chimneys, pedimented doorways."""
@@ -15,7 +16,7 @@ WALL = "c_brick1"
 Z1, Z2 = 3.5, 7.1          # floor levels: ground 0-3.5, upper 3.5-eave
 
 def window(B, F, a, b, zb, zt):
-    sc_site.opening(B, F, a, b, zb, zt, WALL, True, "brick")
+    sc_site_v1.opening(B, F, a, b, zb, zt, WALL, True, "brick")
     d = 0.2; w = b - a; h = zt - zb
     zm = (zb + zt) / 2
     for k in (1, 2):                                                    # 6-over-6: two extra glazing bars per sash

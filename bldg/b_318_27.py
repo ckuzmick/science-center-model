@@ -1,3 +1,4 @@
+import sc_site_v1
 """318-27: Georgian-revival brick residential hall (Adams House area, Bow/Plympton St) with rounded corner bay,
 slate hip roof, shed dormers, chimneys, modillion cornice, stone belt courses and 6-over-6 sash."""
 from sc_lib import *
@@ -38,7 +39,7 @@ def build(B, r, P, He, Ht):
             B.poly(wall, [F.p(0, 0, 0), F.p(L, 0, 0), F.p(L, 0, He), F.p(0, 0, He)])
             B.fbox("g_curb", F, 0, L, 0.0, 0.07, 0, 0.65)
             continue
-        sc_site.facade(B, F, L, He - 0.9, wall, "brick", rnd, detail=True, entrance=(L > 12))
+        sc_site_v1.facade(B, F, L, He - 0.9, wall, "brick", rnd, detail=True, entrance=(L > 12))
         B.poly(wall, [F.p(0, 0, He - 0.9), F.p(L, 0, He - 0.9), F.p(L, 0, He), F.p(0, 0, He)])
         # corner quoins (limestone)
         for k in range(int(He // 0.6)):

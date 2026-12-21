@@ -1,3 +1,4 @@
+import sc_site_v1
 """318-30: three-storey Georgian-revival brick block with rounded corner bay (Mass Ave / Plympton-Bow St area),
 slate hipped roof with dormers and chimneys, granite base, limestone belt courses, modillion cornice."""
 from sc_lib import *
@@ -26,14 +27,14 @@ def build(B, r, P, He, Ht):
     longest = max(L for F, L in edges)
     for F, L in edges:
         if L > 2.5:
-            sc_site.facade(B, F, L, He, wall, "brick", rnd, detail=True, entrance=(L == longest))
+            sc_site_v1.facade(B, F, L, He, wall, "brick", rnd, detail=True, entrance=(L == longest))
         else:                                               # curved corner bay: narrow segments, one window per floor
             B.poly(wall, [F.p(0, 0, 0), F.p(L, 0, 0), F.p(L, 0, He), F.p(0, 0, He)])
             B.fbox("g_curb", F, -0.02, L + 0.02, 0.0, 0.07, 0.0, 0.65)
             for zz in (4.2, 7.4):
                 B.fbox("c_lime", F, -0.02, L + 0.02, 0.0, 0.05, zz - 0.12, zz + 0.06)
         if L > 2.5:                                          # attic-storey windows (third floor) on the facade bays
-            bay, ww = sc_site.STYLES["brick"][0], sc_site.STYLES["brick"][1]
+            bay, ww = sc_site_v1.STYLES["brick"][0], sc_site_v1.STYLES["brick"][1]
             k = int((L - 0.9) // bay); mg = (L - k * bay) / 2
             for j in range(k):
                 a = mg + j * bay + (bay - ww) / 2; b = a + ww; zb, zt2 = 7.95, 9.55

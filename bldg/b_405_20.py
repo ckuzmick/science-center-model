@@ -1,3 +1,4 @@
+import sc_site_v1
 """405-20: mid-rise Harvard Square commercial/office block south of the Square (Mt Auburn / JFK St area), c.1920s-80s
 Cambridge type: six storeys of red brick over a limestone-clad shopfront base, punched 1-over-1 windows with stone sills and
 soldier-course lintels, limestone belt course over the base and under the attic storey, copper-capped stone cornice and
@@ -60,7 +61,7 @@ def _wallstrip(B, F, s0, s1, z0, z1):
 def _facade(B, F, L, He, rnd, main=False):
     # base: limestone shopfront (or plain rusticated stone on short walls)
     if L >= 6.0:
-        sc_site.shopfront(B, F, L, LIME, rnd)
+        sc_site_v1.shopfront(B, F, L, LIME, rnd)
         B.poly(LIME, [F.p(0, 0, 4.2), F.p(L, 0, 4.2), F.p(L, 0, BASE), F.p(0, 0, BASE)])
     else:
         B.poly(LIME, [F.p(0, 0, 0), F.p(L, 0, 0), F.p(L, 0, BASE), F.p(0, 0, BASE)])

@@ -1,3 +1,4 @@
+import sc_site_v1
 """401-3: Large seven-storey Georgian-revival red-brick residence block on the slope between Mt Auburn St and the river
 (Adams/Lowell House neighbourhood, south of the Square).  Irregular angled plan following the street lines.
 Granite water table, limestone belt courses over the ground and top floors, 3-over-2 / 2-over-1 double-hung sash with
@@ -45,7 +46,7 @@ def build(B, r, P, He, Ht):
     longest = sorted(range(n), key=lambda i: -edges[i][1])[:2]
     for i, (F, L) in enumerate(edges):
         if L < 0.05: continue
-        sc_site.facade(B, F, L, ZC, S, rnd, door=(i in longest))
+        sc_site_v1.facade(B, F, L, ZC, S, rnd, door=(i in longest))
         # parapet over cornice
         B.poly(WALL, [F.p(0, 0, ZC), F.p(L, 0, ZC), F.p(L, 0, He), F.p(0, 0, He)])
         B.poly(WALL, [F.p(L, -0.35, ZC + 0.2), F.p(0, -0.35, ZC + 0.2), F.p(0, -0.35, He), F.p(L, -0.35, He)])

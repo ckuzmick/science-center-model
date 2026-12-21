@@ -1,3 +1,4 @@
+import sc_site_v1
 """318-21: Matthews Hall, Harvard Yard (Peabody & Stearns 1872) - High Victorian Gothic freshman dorm:
 red brick with sandstone belt courses, stepped bays along a long N-S plan, steep polychrome slate roof with
 gabled wall dormers and tall chimney stacks."""
@@ -30,7 +31,7 @@ def build(B, r, P, He, Ht):
         a, b = P[i], P[(i + 1) % n]
         F, L = Frame.between(a, b)
         if L < 0.05: continue
-        sc_site.facade(B, F, L, He, W, "brick", rnd, detail=True, entrance=(L > 12 and i % 3 == 0))
+        sc_site_v1.facade(B, F, L, He, W, "brick", rnd, detail=True, entrance=(L > 12 and i % 3 == 0))
         if L > 2.4:
             # stone string course at window-head level of each floor + a band at sill level (Victorian polychromy)
             for zz in (4.2 + 3.7 * k - 0.55 for k in range(5)):

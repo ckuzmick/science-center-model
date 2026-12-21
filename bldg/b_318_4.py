@@ -1,3 +1,4 @@
+import sc_site_v1
 from sc_lib import *
 import random
 import sc_site
@@ -20,7 +21,7 @@ def build(B, r, P, He, Ht):
     edges = [Frame.between(P[i], P[(i + 1) % n]) for i in range(n)]
     longest = max(range(n), key=lambda i: edges[i][1])
     for i, (F, L) in enumerate(edges):
-        sc_site.facade(B, F, L, He, W, "brick", rnd, detail=True, entrance=(i == longest or (L > 14 and i % 2 == 0)))
+        sc_site_v1.facade(B, F, L, He, W, "brick", rnd, detail=True, entrance=(i == longest or (L > 14 and i % 2 == 0)))
         if L < 0.5: continue
         if L > 1.2:
             for s0, s1 in ((0.0, 0.5), (L - 0.5, L)):

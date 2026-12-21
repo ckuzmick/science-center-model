@@ -1,3 +1,4 @@
+import sc_site_v1
 """366-18: Lowell House (1930, Coolidge Shepley Bulfinch & Abbott), river houses -- Neo-Georgian residential ranges
 around courtyards: red brick (Harvard brick) with granite water table, limestone belt courses, quoins, stone sills/lintels,
 6-over-6 sash, entrances with pedimented stone frontispieces, modillion cornice + copper gutter, steep slate hip roof
@@ -118,7 +119,7 @@ def build(B, r, P, He, Ht):
     for i, (F, L) in enumerate(edges):
         if L < 0.05: continue
         ent = i in longest and L > 12
-        sc_site.facade(B, F, L, zc, S, rnd)
+        sc_site_v1.facade(B, F, L, zc, S, rnd)
         B.poly(WALL, [F.p(0, 0, zc), F.p(L, 0, zc), F.p(L, 0, He), F.p(0, 0, He)])
         if L > 1.0: _cornice(B, F, L, He)
         if L > 6.0: _quoins(B, F, L, zc)

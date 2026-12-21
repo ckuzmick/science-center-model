@@ -1,3 +1,4 @@
+import sc_site_v1
 """318-32: long three-storey brick commercial/residential block on the Mass Ave edge south of Harvard Yard
 (Harvard Square streetscape): shopfronts with awnings, two upper floors of double-hung sash in stone trim,
 corbelled brick cornice, coped parapet, flat membrane roof with mechanicals."""
@@ -30,11 +31,11 @@ def build(B, r, P, He, Ht):
     for L, F, i in edges:
         if L < 0.05: continue
         if i in street and L > 8:
-            z0 = sc_site.shopfront(B, F, L, W, rnd)
-            sc_site.facade(B, F, L, He, W, "brick", rnd, detail=True, z_start=z0)
+            z0 = sc_site_v1.shopfront(B, F, L, W, rnd)
+            sc_site_v1.facade(B, F, L, He, W, "brick", rnd, detail=True, z_start=z0)
             B.fbox("c_lime", F, -0.04, L + 0.04, 0.0, 0.08, z0 - 0.15, z0 + 0.05)       # sign-band cap
         else:
-            sc_site.facade(B, F, L, He, W, "brick", rnd, detail=L > 4, entrance=L > 9)
+            sc_site_v1.facade(B, F, L, He, W, "brick", rnd, detail=L > 4, entrance=L > 9)
         if L < 0.6:
             B.poly(W, [F.p(0, 0, He), F.p(L, 0, He), F.p(L, 0, He + 1.0), F.p(0, 0, He + 1.0)]); continue
         # corbelled brick cornice: three stepped courses + painted metal crown

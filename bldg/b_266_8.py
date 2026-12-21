@@ -1,3 +1,4 @@
+import sc_site_v1
 """266-8: c.1900-1915 five-storey red-brick apartment block north of the Law School (Mass Ave / Everett St area).
 Running-bond red brick, granite water table, limestone belt courses, sills and flat lintels, 2-over-1 double-hung
 sash, projecting painted-metal modillion cornice, slate hip roof with shed dormers, brick chimneys, entrance with
@@ -41,7 +42,7 @@ def build(B, r, P, He, Ht):
     longest = max(range(n), key=lambda i: edges[i][1] + (5 if edges[i][0].n[0] > 0.5 else 0))  # entrance on east front
     for i, (F, L) in enumerate(edges):
         if L < 0.05: continue
-        sc_site.facade(B, F, L, He - 1.05, WALL, "brick", rnd, detail=L > 2.5, entrance=(i == longest))
+        sc_site_v1.facade(B, F, L, He - 1.05, WALL, "brick", rnd, detail=L > 2.5, entrance=(i == longest))
         B.poly(WALL, [F.p(0, 0, He - 1.05), F.p(L, 0, He - 1.05), F.p(L, 0, He), F.p(0, 0, He)])
         if L > 1.0: _cornice(B, F, L, He)
     # slate hip roof over the oriented bounding rectangle (footprint is a near-rectangle)
