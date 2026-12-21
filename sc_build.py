@@ -936,6 +936,13 @@ cams = [
     cam("19_crls", (174, -264, 1.65), (232, -296, 1.65), 22, 0.15),
     cam("20_river_dunster", (-345, -786, 3.0), (-190, -842, 14), 35),
     cam("21_neighbourhood_aerial", (450, -1250, 420), (-150, -450, 10), 35),
+    cam("30_mh_west", (18, -62, 1.65), (70, -82, 1.65), 22, 0.28),
+    cam("31_mh_oblique", (15, -190, 72), (95, -90, 22), 32),
+    cam("32_mh_apse", (148, -136, 1.65), (118, -98, 1.65), 20, 0.30),
+    cam("33_mh_tower", (62, -150, 42), (108, -94, 44), 45),
+    cam("34_old_yard", (-162, -202, 1.65), (-185, -150, 1.65), 22, 0.25),
+    cam("35_yard_aerial", (-106, -318, 70), (-160, -190, 8), 35),
+    cam("36_univ_hall", (-74, -228, 1.65), (-107, -209, 1.65), 22, 0.22),
 ]
 os.makedirs(os.path.join(HERE, "renders"), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "science_center.blend"))
