@@ -1111,7 +1111,7 @@ def hip_roof(B, P, z, rise, m="c_slate", pitch=40.0, ov=0.0, caps=True):
     inr = abs(area(Q)) / per
     t = min(0.92 * inr, (rise + ov * tn) / tn)
     if t < 0.4 + ov: bm.free(); return 0.0
-    bmesh.ops.inset_region(bm, faces=[f], thickness=t, depth=t * tn, use_even_offset=True)
+    bmesh.ops.inset_region(bm, faces=[f], thickness=t, depth=t * tn, use_even_offset=True, use_boundary=True)
     for face in bm.faces:
         roof_poly(B, m, [tuple(v.co) for v in face.verts])
     if caps:

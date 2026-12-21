@@ -12,3 +12,4 @@ gis/landcover_preview.png
 renders/[0-9]*.png
 _v1/
 .DS_Store
+.claude/
