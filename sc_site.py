@@ -21,6 +21,7 @@ def _plugin(name):                                       # optional detail modul
         if e.name != name: raise
         return None
 LMK = _plugin("sc_landmarks"); STREET = _plugin("sc_street")
+import bldg as BLDG
 
 def _h(s):                                               # stable per-feature hash in [0,1)
     return (sum(ord(c) * (i + 7) for i, c in enumerate(str(s))) * 2654435761 % 2 ** 32) / 2 ** 32
@@ -486,6 +487,8 @@ def buildings(B, rnd):
         cx = sum(p[0] for p in P) / len(P); cy = sum(p[1] for p in P) / len(P)
         if in_sc(cx, cy) or not region.inside(cx, cy, -20): continue
         bid = r.get("BldgID") or str((round(cx), round(cy))); hsh = _h(bid); LM = LANDMARKS.get(bid, {})
+        if BLDG.get(bid):                                                # per-building hand-modelled module (bldg/b_<id>.py)
+            BLDG.get(bid).build(B, r, P, max(2.6, r.get("ELEV_GL") or 8.0), max(r.get("ELEV_GL") or 8.0, r.get("TOP_GL") or 0.0)); continue
         if LMK and LMK.handles(bid):                                     # hand-modelled landmark replaces the generic building
             LMK.build(B, bid, r, P, max(2.6, r.get("ELEV_GL") or 8.0), max(r.get("ELEV_GL") or 8.0, r.get("TOP_GL") or 0.0)); continue
         He = max(2.6, r.get("ELEV_GL") or 8.0); Ht = max(He, r.get("TOP_GL") or He)
@@ -678,6 +681,7 @@ def grass_points(cams, lawn_z=0.10, radius=55.0):
 def build(B, M, cams_ground):
     materials(M)
     if LMK: LMK.materials(M)
+    BLDG.materials(M)
     if STREET: STREET.materials(M)
     rnd = random.Random(1636)
     ground(B); walls_fences(B); buildings(B, rnd)
