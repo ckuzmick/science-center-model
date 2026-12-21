@@ -643,7 +643,7 @@ def corner_skylight(zroof):
 # ====================================================================================== SITE
 SITE = True          # plaza trees, lawn and the Tanner Fountain boulders (set False for the bare building)
 
-GROUND_CAMS = [(-112, -54), (-48, -92), (-98, -42), (-15, -72), (62, -8), (-56, -110)]   # eye-level viewpoints: real grass near these
+GROUND_CAMS = [(-112, -54), (-48, -92), (-98, -42), (-15, -72), (62, -8), (-56, -110), (-5, -80), (-55, -262), (-80, -230), (-236, -320), (174, -264), (76, -132)]   # eye-level viewpoints: real grass near these
 def site():
     """Surroundings from the Cambridge GIS basemap (sc_site.py)."""
     global SITE_DATA
@@ -693,7 +693,8 @@ def place_assets():
         e.location = (x, y, z - c["zmin"] * k); e.scale = (k, k, k); e.rotation_euler = (0, 0, rot); holder.objects.link(e)
     rnd = random.Random(42)
     for (a_, x, y, h, rot) in SITE_DATA["trees"]:                      # the city street-tree inventory (genus + trunk diameter)
-        put(a_, x, y, height=h * rnd.uniform(0.92, 1.08), rot=rot, z=0.1)
+        hh = h * rnd.uniform(0.92, 1.08)
+        put(a_, x, y, height=hh, rot=rot, z=0.1 - (0.025 * hh if a_ == "island_tree_01" else 0.0))   # sink the scanned root flare
     for (x, y, h) in SITE_DATA["far_trees"]:
         put("jacaranda_tree" if rnd.random() < 0.6 else "island_tree_01", x, y, height=h, rot=rnd.uniform(0, 6.28))
     for (a_, x, y, h, sc_, rot, z) in SITE_DATA["furniture"]:
@@ -922,6 +923,13 @@ cams = [
     cam("12_oxford_street", (62, -8, 1.65), (30, 40, 1.65), 30, 0.18),
     cam("13_from_the_yard", (-56, -110, 1.65), (-30, -20, 1.65), 30, 0.22),
     cam("14_context_aerial", (260, -420, 230), (-20, -20, 5), 40),
+    cam("15_memorial_hall", (76, -132, 1.65), (108, -84, 1.65), 20, 0.30),
+    cam("16_tercentenary", (-55, -262, 1.65), (-19, -184, 1.65), 22, 0.30),
+    cam("17_widener", (-80, -230, 1.65), (-90, -280, 1.65), 22, 0.18),
+    cam("18_harvard_square", (-236, -320, 1.65), (-149, -370, 1.65), 24, 0.15),
+    cam("19_crls", (174, -264, 1.65), (232, -296, 1.65), 22, 0.15),
+    cam("20_river_dunster", (-345, -786, 3.0), (-190, -842, 14), 35),
+    cam("21_neighbourhood_aerial", (450, -1250, 420), (-150, -450, 10), 35),
 ]
 os.makedirs(os.path.join(HERE, "renders"), exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "science_center.blend"))

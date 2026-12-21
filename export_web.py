@@ -14,6 +14,8 @@ os.makedirs(MODELS, exist_ok=True); os.makedirs(TEXOUT, exist_ok=True)
 _mf = os.path.join(HERE, "textures", "means.json")
 MEANS = json.load(open(_mf)) if os.path.exists(_mf) else {}
 SKIP = {"SC_inter", "SC_furn", "SC_partition", "SC_core", "SC_ceil", "SC_floor", "SC_blind", "SC_red"}   # interior-only dressing
+# neighbourhood micro-detail that costs millions of faces but reads as texture in a browser: sash frames, shutters, chimney pots
+SKIP |= {"SC_c_trim", "SC_c_shutter0", "SC_c_shutter1", "SC_c_terracotta", "SC_lamp", "SC_lampw"}
 
 # ------------------------------------------------------------------ materials.json
 def _principled(nt):

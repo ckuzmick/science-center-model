@@ -81,6 +81,19 @@ def mat_far(name, color):
     nb.link(bs.outputs[0], out.inputs[0])
     return m
 
+def mat_water(name):
+    """River water: dark green-brown body, glassy surface with wind ripples at two scales (fresnel reflection of the sky)."""
+    m, nt, out = sc_lib_nt(name); nb = NB(nt)
+    ob = nb.obj()
+    w1 = nb.noise(ob, 0.35, 4, 0.6, sx=1.0, sy=3.0); w2 = nb.noise(ob, 3.0, 3, 0.5, sx=1.0, sy=2.0)
+    h = nb.math("ADD", w1, nb.math("MULTIPLY", w2, 0.35))
+    bp = nb.n("ShaderNodeBump"); bp.inputs["Distance"].default_value = 0.08; bp.inputs["Strength"].default_value = 0.35
+    nb.link(h, bp.inputs["Height"])
+    bs = nb.n("ShaderNodeBsdfPrincipled"); bs.inputs["Base Color"].default_value = (0.012, 0.02, 0.016, 1)
+    bs.inputs["Roughness"].default_value = 0.04; bs.inputs["IOR"].default_value = 1.33
+    nb.link(bp.outputs[0], bs.inputs["Normal"]); nb.link(bs.outputs[0], out.inputs[0])
+    return m
+
 BRICK = (0.235, 0.085, 0.055)
 def materials(M):
     M.update({
@@ -113,6 +126,24 @@ def materials(M):
         "g_fence": mat_fence("Iron_Fence"),
         "g_far": mat_pbr("Far_Ground", "aerial_asphalt_01", 30.0, (0.06, 0.075, 0.045), sat=0.6, mottle=0.4, stains=0.5, stain_size=120.0, stain_color=(0.03, 0.05, 0.02)),
         "g_stripe": mat_flat("Road_Paint", (0.62, 0.60, 0.52), 0.6),
+        "c_white": mat_pbr("Painted_Wood_White", "painted_plaster_wall", 2.0, (0.70, 0.69, 0.65), sat=0.2, streak=0.25, ao=0.4, mottle=0.06, rot2=0.0),
+        "c_shutter0": mat_paint("Shutter_Black", (0.02, 0.022, 0.02), rough=0.45, dirt=0.1),
+        "c_shutter1": mat_paint("Shutter_Green", (0.02, 0.05, 0.03), rough=0.45, dirt=0.1),
+        "c_door": mat_paint("Door_Black_Gloss", (0.012, 0.012, 0.012), rough=0.25, dirt=0.05),
+        "c_terracotta": mat_flat("Chimney_Pot", (0.30, 0.10, 0.05), 0.8),
+        "c_copper": mat_pbr("Copper_Patina", "rust_coarse_01", 2.0, (0.13, 0.26, 0.20), sat=0.4, mottle=0.3, streak=0.4, rough_min=0.45),
+        "c_dome_blue": mat_paint("Cupola_Blue", (0.05, 0.13, 0.26), rough=0.35, metallic=0.3, dirt=0.15),
+        "c_dome_red": mat_paint("Cupola_Red", (0.30, 0.04, 0.03), rough=0.35, metallic=0.2, dirt=0.15),
+        "c_gold": mat_paint("Gilded", (0.80, 0.55, 0.20), rough=0.25, metallic=1.0, dirt=0.05),
+        "c_clock": mat_flat("Clock_Face", (0.75, 0.74, 0.70), 0.5),
+        "c_slate_poly": mat_pbr("Slate_Polychrome", "roof_slates_02", 2.2, (0.16, 0.09, 0.08), sat=0.6, joint_v=1.6, joint_w=0.5, mottle=0.3, nstrength=1.3, rot2=0.0),
+        "c_tile_red": mat_pbr("Roof_Tile_Red", "roof_slates_02", 2.2, (0.20, 0.065, 0.04), sat=0.7, mottle=0.25, nstrength=1.3, rot2=0.0),
+        "c_lampshop": mat_flat("Shop_Light", (1.0, 0.85, 0.62), 0.5, emission=2.5),
+        "c_awn0": mat_paint("Awning_Crimson", (0.22, 0.02, 0.02), rough=0.8, dirt=0.2),
+        "c_awn1": mat_paint("Awning_Green", (0.02, 0.09, 0.05), rough=0.8, dirt=0.2),
+        "c_awn2": mat_paint("Awning_Navy", (0.02, 0.03, 0.09), rough=0.8, dirt=0.2),
+        "c_awn3": mat_paint("Awning_Black", (0.015, 0.015, 0.015), rough=0.8, dirt=0.2),
+        "water": mat_water("Charles_River"),
     })
 
 # ------------------------------------------------------------------ geometry helpers
@@ -413,6 +444,11 @@ def tower(B, x, y, w, z0, top, kind, wall, ang=0.0, cupola="copper"):
                 def Pd(t, a): return (x + r0 * math.cos(a) * math.cos(t), y + r0 * math.cos(a) * math.sin(t), zc + r0 * 1.4 * math.sin(a))
                 B.poly(domem, [Pd(t0, a0), Pd(t1, a0), Pd(t1, a1), Pd(t0, a1)] if j < rings - 1 else [Pd(t0, a0), Pd(t1, a0), Pd(t0, a1)])
         B.cyl("c_gold", x, y, 0.07, zc + r0 * 1.4 - 0.1, top, seg=6); B.cyl("c_gold", x, y, 0.22, top - 0.6, top - 0.3, seg=10)
+    elif kind == "lantern":                                                # roof cupola: white octagonal drum + copper dome + vane
+        h1 = z0 + H * 0.5; B.cyl("c_white", x, y, w / 2, z0, h1, seg=8); B.cyl("c_white", x, y, w / 2 + 0.15, h1, h1 + 0.25, seg=8)
+        for i in range(8):
+            a_ = 2 * math.pi * (i + 0.5) / 8; B.box("louver", x + (w / 2) * math.cos(a_) - 0.2, x + (w / 2) * math.cos(a_) + 0.2, y + (w / 2) * math.sin(a_) - 0.2, y + (w / 2) * math.sin(a_) + 0.2, z0 + H * 0.15, h1 - H * 0.08)
+        B.cyl("c_copper", x, y, w / 2, h1 + 0.25, top - 1.0, seg=12, r_top=0.12); B.cyl("c_gold", x, y, 0.05, top - 1.0, top, seg=6)
     else:                                                                  # gothic
         h1 = top - H * 0.42; block(wall, z0, h1, w)
         B.hexa("c_lime", sq(h1, w + 0.5) + sq(h1 + 0.8, w + 0.5)); openings(h1 - 7.0, h1 - 1.0, w, "louver")
@@ -420,6 +456,21 @@ def tower(B, x, y, w, z0, top, kind, wall, ang=0.0, cupola="copper"):
             px_, py_ = x + c_ * a * w / 2 - s_ * b * w / 2, y + s_ * a * w / 2 + c_ * b * w / 2
             B.cyl("c_lime", px_, py_, 0.45, h1, h1 + 3.5, seg=8); B.cyl("c_slate", px_, py_, 0.5, h1 + 3.5, h1 + 6.5, seg=8, r_top=0.02)
         pyramid("c_slate_poly", h1 + 0.8, w * 0.92, top - 0.8, 4); B.cyl("c_gold", x, y, 0.06, top - 1.0, top, seg=6)
+
+def portico(B, x0, x1, yface, n, z0, z1, depth=3.2, steps=6):
+    """Colonnade + entablature + monumental steps on a face parallel to X (outward = +Y), e.g. Widener's north front."""
+    for k in range(steps):                                                 # granite steps climbing to the podium
+        d = depth + 0.45 * (steps - k)
+        B.box("g_curb", x0 - 2, x1 + 2, yface, yface + d, z0 * k / steps, z0 * (k + 1) / steps)
+    B.box("c_lime", x0 - 0.6, x1 + 0.6, yface, yface + depth, 0, z0)
+    for i in range(n):
+        cx = x0 + (x1 - x0) * i / (n - 1); cy = yface + depth - 1.0
+        B.box("c_lime", cx - 0.75, cx + 0.75, cy - 0.75, cy + 0.75, z0, z0 + 0.6)                 # plinth
+        B.cyl("c_lime", cx, cy, 0.62, z0 + 0.6, z1 - 1.3, seg=20, r_top=0.53)                     # shaft with entasis
+        B.cyl("c_lime", cx, cy, 0.8, z1 - 1.3, z1 - 0.6, seg=20, r_top=0.95)                      # capital
+    B.box("c_lime", x0 - 1.2, x1 + 1.2, yface, yface + depth, z1 - 0.6, z1 + 1.6)                 # entablature
+    B.box("c_lime", x0 - 1.5, x1 + 1.5, yface, yface + depth + 0.3, z1 + 1.6, z1 + 2.0)           # cornice
+    B.poly("c_glass", [(x0 + 3, yface + 0.02, z0), (x1 - 3, yface + 0.02, z0), (x1 - 3, yface + 0.02, z1 - 1.5), (x0 + 3, yface + 0.02, z1 - 1.5)])
 
 def buildings(B, rnd):
     for r in SITE["buildings"]:
@@ -439,7 +490,7 @@ def buildings(B, rnd):
         roofm = LM.get("roof", "c_copper" if (pitched and style == "brick" and hsh > 0.93) else "c_slate")
         pitch = LM.get("pitch", 40.0 if style != "gothic" else 55.0)
         lrnd = random.Random(bid)
-        shop = style in ("brick", "modern") and He < 30 and any(x0 < cx < x1 and y0 < cy < y1 for (x0, x1, y0, y1) in SHOP_ZONES)
+        shop = style in ("brick", "modern") and He < 30 and not LM and any(_pip(cx, cy, Z) for Z in SHOP_ZONES)
         par = 0.0 if pitched else (0.6 if style != "house" else 0.0)
         rise = min(Ht - He, LM.get("rise", 99.0))
         rings = [P] + [simplify(h) for h in r.get("h", [])]
@@ -478,18 +529,34 @@ def buildings(B, rnd):
                 qx, qy = cx + (px_ - cx) * lrnd.uniform(0.1, 0.5), cy + (py_ - cy) * lrnd.uniform(0.1, 0.5)
                 w_, l_ = lrnd.uniform(1.5, 4.0), lrnd.uniform(1.5, 5.0)
                 B.box("unit" if lrnd.random() < 0.6 else wall, qx - w_ / 2, qx + w_ / 2, qy - l_ / 2, qy + l_ / 2, He, He + lrnd.uniform(1.0, 2.8))
+        for pc in LM.get("portico", []): portico(B, *pc)
         for tw in LM.get("towers", []):
             tower(B, *tw[:4], tw[4], tw[5], LM.get("tower_wall", wall), tw[6] if len(tw) > 6 else 0.0, tw[7] if len(tw) > 7 else "copper")
 
 # ------------------------------------------------------------------ far field (procedural city out to the horizon)
+def _unmapped_grid():
+    """Cells (40 m) inside the survey region with no GIS buildings or trees nearby: the Boston bank beyond Cambridge's data."""
+    occ = set()
+    for r in SITE["buildings"]:
+        for p in r["p"][::3]: occ.add((int(p[0] // 40), int(p[1] // 40)))
+    for t in SITE["trees"]: occ.add((int(t["x"] // 40), int(t["y"] // 40)))
+    water = [r["p"] for r in SITE["water"] if r.get("TYPE") == "WATER"]
+    def free(x, y):
+        i, j = int(x // 40), int(y // 40)
+        if any((i + a, j + b) in occ for a in range(-1, 2) for b in range(-1, 2)): return False
+        return not any(_pip(x, y, w) for w in water)
+    return free
+
 def far_field(B, rnd):
     trees = []
+    free = _unmapped_grid()
     cell = 34.0
     for i in range(-80, 81):
         for j in range(-80, 81):
             x, y = i * cell + rnd.uniform(-6, 6), j * cell + rnd.uniform(-6, 6)
             r = math.hypot(x, y)
-            if region.inside(x, y, -25) or r > 2600: continue
+            if r > 2600: continue
+            if region.inside(x, y, -25) and not (region.inside(x, y, 0) and free(x, y)): continue
             u = rnd.random()
             if u < 0.55:
                 w, l = rnd.uniform(9, 22), rnd.uniform(10, 26); h = rnd.choice([7, 9, 11, 13, 16, 20]) * rnd.uniform(0.9, 1.15)
@@ -520,7 +587,7 @@ def tree_list():
         h = max(4.0, min(25.0, 3.5 + 0.72 * d))
         hs = _h((round(x, 1), round(y, 1)))
         if g in SMALL: a = ["tree_small_02", "island_tree_02", "island_tree_03"][int(hs * 3)]; h = min(h, 9.0)
-        else: a = ["jacaranda_tree", "jacaranda_tree", "island_tree_01"][int(hs * 3)]
+        else: a = ["jacaranda_tree", "jacaranda_tree", "jacaranda_tree", "jacaranda_tree", "island_tree_01"][int(hs * 5)]
         out.append((a, x, y, h, hs * 6.283))
     return out
 
@@ -606,3 +673,32 @@ def build(B, M, cams_ground):
     far_trees = far_field(B, rnd)
     return {"trees": tree_list(), "far_trees": far_trees, "furniture": street_furniture() + plaza_furniture(),
             "grass": grass_points(cams_ground)}
+
+# ------------------------------------------------------------------ landmarks (positions read off the 2019 aerial, heights from GIS TOP_GL)
+LANDMARKS.update({
+    # Memorial Hall (Ware & Van Brunt, 1870-78): polychrome slate, lancet windows, crossing tower with pinnacles and spire
+    "266-20": {"style": "gothic", "wall": "c_brick3", "roof": "c_slate_poly", "pitch": 55.0, "rise": 14.0,
+               "towers": [(111.0, -86.5, 9.5, 0.0, 64.0, "gothic", math.radians(15.5 - 15.5))]},
+})
+
+LANDMARKS.update({
+    # Memorial Church (Coolidge, Shepley, Bulfinch & Abbott, 1932): Georgian brick, white steeple facing Widener
+    "318-13": {"style": "brick", "wall": "c_brick1", "pitch": 35.0, "rise": 7.0,
+               "towers": [(-19.0, -184.0, 6.4, 0.0, 62.0, "steeple", math.radians(-31))]},
+    # Widener Library (Trumbauer, 1915): brick with limestone, copper-roofed attic, Corinthian colonnade on the north steps
+    "318-24": {"style": "brick", "wall": "c_brick3", "portico": [(-112.0, -68.0, -276.0, 12, 3.0, 16.5)]},
+    "318-17": {"roof": "c_tile_red", "pitch": 38.0},                     # Sever Hall (Richardson, 1880): red tile roof
+    "318-15": {"roof": "c_copper"},                                       # copper-roofed neighbour of Sever (Emerson / Robinson)
+    "318-16": {"wall": "c_lime", "roof": "c_slate"},                      # University Hall (Bulfinch, 1815): white granite
+    "318-14": {"wall": "c_brick2", "towers": [(-183.5, -139.5, 3.4, 18.0, 24.6, "lantern")]},     # Harvard Hall cupola
+    "408-5": {"wall": "c_brick1", "towers": [(35.0, -563.0, 7.5, 0.0, 49.0, "cupola", math.radians(27), "blue")]},    # Lowell House
+    "513-1": {"wall": "c_brick1", "towers": [(-190.0, -842.0, 7.5, 0.0, 45.9, "cupola", math.radians(-18), "red")]},   # Dunster House
+    "437-1": {"wall": "c_brick1", "towers": [(-488.0, -530.0, 7.0, 0.0, 44.1, "cupola", math.radians(40), "copper")]}, # Eliot House
+    "319-19": {"style": "gothic", "wall": "c_lime", "towers": [(-305.0, -150.0, 7.0, 0.0, 46.9, "gothic", math.radians(15))]},  # First Church
+    # Cambridge Rindge & Latin School: red brick with large modern window grid
+    "325-4": {"style": "modern", "wall": "c_brick3"}, "325-5": {"style": "modern", "wall": "c_brick3"},
+    "349-3": {"style": "modern", "wall": "c_brick3"}, "349-4": {"style": "modern", "wall": "c_brick3"},
+})
+SHOP_ZONES.extend([
+    [(-470, -250), (-290, -250), (-150, -380), (-60, -420), (-60, -545), (-470, -545)],   # Harvard Square: Mass Ave, JFK, Brattle, Mt Auburn
+])
