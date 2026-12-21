@@ -14,6 +14,13 @@ SC_BOX = (-90.5, 43.0, -48.5, 29.0)                     # model's own footprint 
 FOUNTAIN = (-7.5, -57.5, 9.0)                            # Tanner Fountain centre / radius measured on the 2019 aerial
 R_DETAIL = 520.0
 import sys as _sys; _sys.path.insert(0, os.path.join(HERE, 'gis')); import region
+import importlib as _il
+def _plugin(name):                                       # optional detail modules (sc_landmarks, sc_street, ...)
+    try: return _il.import_module(name)
+    except ImportError as e:
+        if e.name != name: raise
+        return None
+LMK = _plugin("sc_landmarks"); STREET = _plugin("sc_street")
 
 def _h(s):                                               # stable per-feature hash in [0,1)
     return (sum(ord(c) * (i + 7) for i, c in enumerate(str(s))) * 2654435761 % 2 ** 32) / 2 ** 32
@@ -479,6 +486,8 @@ def buildings(B, rnd):
         cx = sum(p[0] for p in P) / len(P); cy = sum(p[1] for p in P) / len(P)
         if in_sc(cx, cy) or not region.inside(cx, cy, -20): continue
         bid = r.get("BldgID") or str((round(cx), round(cy))); hsh = _h(bid); LM = LANDMARKS.get(bid, {})
+        if LMK and LMK.handles(bid):                                     # hand-modelled landmark replaces the generic building
+            LMK.build(B, bid, r, P, max(2.6, r.get("ELEV_GL") or 8.0), max(r.get("ELEV_GL") or 8.0, r.get("TOP_GL") or 0.0)); continue
         He = max(2.6, r.get("ELEV_GL") or 8.0); Ht = max(He, r.get("TOP_GL") or He)
         A = abs(area(P)); pitched = (Ht - He) > 1.2 and not r.get("h") and len(P) <= 48
         if "pitched" in LM: pitched = LM["pitched"]
@@ -668,10 +677,13 @@ def grass_points(cams, lawn_z=0.10, radius=55.0):
 
 def build(B, M, cams_ground):
     materials(M)
+    if LMK: LMK.materials(M)
+    if STREET: STREET.materials(M)
     rnd = random.Random(1636)
     ground(B); walls_fences(B); buildings(B, rnd)
+    extra = STREET.build(B, SITE) if STREET else []                    # markings, signals, signs (geometry) + instanced props
     far_trees = far_field(B, rnd)
-    return {"trees": tree_list(), "far_trees": far_trees, "furniture": street_furniture() + plaza_furniture(),
+    return {"trees": tree_list(), "far_trees": far_trees, "furniture": street_furniture() + plaza_furniture() + (extra or []),
             "grass": grass_points(cams_ground)}
 
 # ------------------------------------------------------------------ landmarks (positions read off the 2019 aerial, heights from GIS TOP_GL)

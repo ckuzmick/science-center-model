@@ -653,6 +653,7 @@ def site():
 def place_assets():
     """Instance scanned vegetation / boulders (Poly Haven CC0) as collection instances."""
     if not SITE: return
+    import sc_site
     lib = {}
     def load(n):
         if n in lib: return lib[n]
@@ -697,13 +698,18 @@ def place_assets():
         put(a_, x, y, height=hh, rot=rot, z=0.1 - (0.025 * hh if a_ == "island_tree_01" else 0.0))   # sink the scanned root flare
     for (x, y, h) in SITE_DATA["far_trees"]:
         put("jacaranda_tree" if rnd.random() < 0.6 else "island_tree_01", x, y, height=h, rot=rnd.uniform(0, 6.28))
+    for modname in ("sc_vehicles", "sc_people"):                       # cars / people: (asset, x, y, None, scale, rot, z) like furniture
+        try: mod = importlib.import_module(modname)
+        except ImportError as e:
+            if e.name != modname: raise
+            continue
+        SITE_DATA["furniture"] += mod.placements(sc_site.SITE, SITE_DATA)
     for (a_, x, y, h, sc_, rot, z) in SITE_DATA["furniture"]:
         put(a_, x, y, scale=sc_, rot=rot, z=z)
     for t in range(3, 60, 4):                                           # shrub bed along the lecture-hall wall
         if 27 < t < 41: continue
         x, y = -88.9 + 0.866 * t - 0.5 * 2.2, -12.9 - 0.5 * t - 0.866 * 2.2
         put(rnd.choice(["shrub_02", "shrub_01", "shrub_03"]), x, y, scale=rnd.uniform(0.7, 1.1), rot=rnd.uniform(0, 6.28), z=0.3)
-    import sc_site
     fx, fy, fr = sc_site.FOUNTAIN
     for k in range(110):                                                # Tanner Fountain: 159 granite boulders in concentric rings
         a = rnd.uniform(0, 6.283); r = fr * math.sqrt(rnd.uniform(0.02, 0.97))
