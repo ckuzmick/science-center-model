@@ -156,6 +156,8 @@ class Builder:
                 for f in bm.faces: f.smooth = False
             me = bpy.data.meshes.new("SC_" + k); bm.to_mesh(me); bm.free()
             ob = bpy.data.objects.new("SC_" + k, me)
+            if k not in mats:                                    # a module referenced a material it never defined: neutral stand-in
+                print("MISSING MATERIAL", k); mats[k] = mat_flat("missing_" + k, (0.45, 0.43, 0.40))
             ob.data.materials.append(mats[k]); collection.objects.link(ob)
             if k in smooth:
                 for p in me.polygons: p.use_smooth = True

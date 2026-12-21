@@ -488,7 +488,10 @@ def buildings(B, rnd):
         if in_sc(cx, cy) or not region.inside(cx, cy, -20): continue
         bid = r.get("BldgID") or str((round(cx), round(cy))); hsh = _h(bid); LM = LANDMARKS.get(bid, {})
         if BLDG.get(bid):                                                # per-building hand-modelled module (bldg/b_<id>.py)
-            BLDG.get(bid).build(B, r, P, max(2.6, r.get("ELEV_GL") or 8.0), max(r.get("ELEV_GL") or 8.0, r.get("TOP_GL") or 0.0)); continue
+            try:
+                BLDG.get(bid).build(B, r, P, max(2.6, r.get("ELEV_GL") or 8.0), max(r.get("ELEV_GL") or 8.0, r.get("TOP_GL") or 0.0)); continue
+            except Exception as e:
+                print("BLDG BUILD FAILED", bid, repr(e))                 # fall back to the generic building
         if LMK and LMK.handles(bid):                                     # hand-modelled landmark replaces the generic building
             LMK.build(B, bid, r, P, max(2.6, r.get("ELEV_GL") or 8.0), max(r.get("ELEV_GL") or 8.0, r.get("TOP_GL") or 0.0)); continue
         He = max(2.6, r.get("ELEV_GL") or 8.0); Ht = max(He, r.get("TOP_GL") or He)

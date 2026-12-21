@@ -14,6 +14,7 @@ type Kind = "tree" | "smalltree" | "conifer" | "shrub" | "rock" | "lamp" | "bin"
 
 function kindOf(asset: string): Kind | null {
   const a = asset.toLowerCase();
+  if (a.startsWith("veh_") || a.startsWith("ppl_")) return null; // real low-poly models: see loadAssetProps
   if (a.includes("grass")) return null; // ground cover is too dense for the web; the lawn texture covers it
   if (a.includes("pine") || a.includes("fir")) return "conifer";
   if (a.includes("tree_small") || a.includes("island_tree_02") || a.includes("island_tree_03")) return "smalltree";
@@ -204,5 +205,53 @@ export function buildProps(list: Instance[]): THREE.Group {
     mesh.computeBoundingSphere();
     group.add(mesh);
   }
+  return group;
+}
+
+const CAR_PAINT: [number, number, number][] = [
+  [0.80, 0.80, 0.78], [0.80, 0.80, 0.78], [0.02, 0.02, 0.02], [0.02, 0.02, 0.025], [0.45, 0.46, 0.47], [0.30, 0.31, 0.32],
+  [0.12, 0.12, 0.13], [0.03, 0.06, 0.16], [0.35, 0.02, 0.02], [0.05, 0.12, 0.06], [0.40, 0.33, 0.22],
+];
+
+/** Vehicles and people: each asset is a decimated GLB (models/props/<asset>.glb), drawn as one InstancedMesh per part. */
+export async function loadAssetProps(list: Instance[], loader: { loadAsync(url: string): Promise<{ scene: THREE.Object3D }> }): Promise<THREE.Group> {
+  const group = new THREE.Group();
+  group.name = "assetProps";
+  const byAsset = new Map<string, Instance[]>();
+  for (const it of list) {
+    if (!it.asset.startsWith("veh_") && !it.asset.startsWith("ppl_")) continue;
+    if (!byAsset.has(it.asset)) byAsset.set(it.asset, []);
+    byAsset.get(it.asset)!.push(it);
+  }
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
+  const up = new THREE.Vector3(0, 1, 0);
+  await Promise.all([...byAsset].map(async ([asset, items]) => {
+    let gltf;
+    try { gltf = await loader.loadAsync(`/models/props/${asset}.glb`); } catch { return; }
+    gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const geom = mesh.geometry.clone().applyMatrix4(mesh.matrixWorld);
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const paint = mats.some((m) => /paint/i.test(m.name)) && !/taxi|bus/.test(asset);
+      if (paint) mats.forEach((m) => { if (/paint/i.test(m.name)) (m as THREE.MeshStandardMaterial).color.set(1, 1, 1); });
+      const im = new THREE.InstancedMesh(geom, mesh.material, items.length);
+      im.castShadow = true; im.receiveShadow = true;
+      const col = new THREE.Color();
+      items.forEach((it, i) => {
+        p.set(it.p[0], it.p[1], it.p[2]); q.setFromAxisAngle(up, it.r); s.setScalar(it.s);
+        m4.compose(p, q, s); im.setMatrixAt(i, m4);
+        if (paint) {
+          const c = CAR_PAINT[Math.abs(Math.round(it.p[0] * 13 + it.p[2] * 7)) % CAR_PAINT.length];
+          im.setColorAt(i, col.setRGB(c[0], c[1], c[2], THREE.LinearSRGBColorSpace));
+        }
+      });
+      im.instanceMatrix.needsUpdate = true;
+      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      im.computeBoundingSphere();
+      group.add(im);
+    });
+  }));
   return group;
 }

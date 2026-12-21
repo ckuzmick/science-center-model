@@ -16,6 +16,9 @@ MEANS = json.load(open(_mf)) if os.path.exists(_mf) else {}
 SKIP = {"SC_inter", "SC_furn", "SC_partition", "SC_core", "SC_ceil", "SC_floor", "SC_blind", "SC_red"}   # interior-only dressing
 # neighbourhood micro-detail that costs millions of faces but reads as texture in a browser: sash frames, shutters, chimney pots
 SKIP |= {"SC_c_trim", "SC_c_shutter0", "SC_c_shutter1", "SC_c_terracotta", "SC_lamp", "SC_lampw"}
+# micro-detail from the landmark / street / per-building modules (muntins, tracery, lenses, lettering, railings ...)
+MICRO_RE = re.compile(r"(muntin|baluster|tracery|bracket|dentil|modillion|crest|clockhand|lens|signtext|tactile|seal|oil|grate|rack|tire|button|_ped$|sigborder|screen|_iron|_cap$|_rail|blind|curtain)")
+def _skip(name): return name in SKIP or bool(MICRO_RE.search(name[3:]))
 
 # ------------------------------------------------------------------ materials.json
 def _principled(nt):
@@ -103,7 +106,7 @@ def describe(mat):
             d["color"] = [round(v, 4) for v in n.inputs["Color1"].default_value[:3]]; break
     return d
 
-objs = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("SC_") and o.name not in SKIP
+objs = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("SC_") and not _skip(o.name)
         and len(o.data.polygons) > 0]
 mats = {}
 for o in objs:
@@ -136,6 +139,30 @@ for o in bpy.data.objects:
                  "h": round(h * s, 2) if h else None, "rad": round(r * s, 2) if r else None})
 json.dump(inst, open(os.path.join(MODELS, "instances.json"), "w"), separators=(",", ":"))
 print("INSTANCES", len(inst))
+
+# ------------------------------------------------------------------ vehicles / people: one decimated GLB per asset (instanced in the browser)
+PROPS = os.path.join(MODELS, "props"); os.makedirs(PROPS, exist_ok=True)
+for name in sorted({i["asset"] for i in inst if i["asset"].startswith(("veh_", "ppl_"))}):
+    c = bpy.data.collections.get(name)
+    if not c: continue
+    bpy.context.scene.collection.children.link(c)
+    bpy.ops.object.select_all(action="DESELECT")
+    meshes = [o for o in c.all_objects if o.type == "MESH"]
+    polys = sum(len(o.data.polygons) for o in meshes) or 1
+    ratio = min(1.0, (4500 if name.startswith("veh_") else 3000) / polys)
+    for o in meshes:
+        o.select_set(True)
+        if ratio < 1.0 and len(o.data.polygons) > 40:
+            d = o.modifiers.new("web_decimate", "DECIMATE"); d.ratio = ratio
+    bpy.context.view_layer.objects.active = meshes[0]
+    out = os.path.join(PROPS, name + ".glb")
+    bpy.ops.export_scene.gltf(filepath=out, export_format="GLB", use_selection=True, export_apply=True, export_yup=True,
+                              export_materials="EXPORT", export_draco_mesh_compression_enable=True, export_cameras=False, export_lights=False)
+    for o in meshes:
+        m_ = o.modifiers.get("web_decimate")
+        if m_: o.modifiers.remove(m_)
+    bpy.context.scene.collection.children.unlink(c)
+    print("PROP", name, round(os.path.getsize(out) / 1e3), "kB")
 
 # ------------------------------------------------------------------ scene.glb
 bpy.ops.object.select_all(action="DESELECT")

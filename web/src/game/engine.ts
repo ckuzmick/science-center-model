@@ -5,7 +5,7 @@ import { PointerLockControls } from "three/examples/jsm/controls/PointerLockCont
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { acceleratedRaycast, computeBoundsTree, disposeBoundsTree } from "three-mesh-bvh";
 import { buildMaterial, type MatSpec } from "./materials";
-import { buildProps, type Instance } from "./props";
+import { buildProps, loadAssetProps, type Instance } from "./props";
 
 THREE.BufferGeometry.prototype.computeBoundsTree = computeBoundsTree;
 THREE.BufferGeometry.prototype.disposeBoundsTree = disposeBoundsTree;
@@ -200,6 +200,7 @@ export class Game {
     });
     this.scene.add(gltf.scene);
     this.scene.add(buildProps(inst));
+    loadAssetProps(inst, gltfLoader).then((g) => { if (!this.disposed) this.scene.add(g); });
 
     this.spawn();
     (window as unknown as { __scGame?: Game }).__scGame = this;
