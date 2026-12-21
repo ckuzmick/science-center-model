@@ -16,9 +16,12 @@ def get(bid):
     _cache[bid] = mod; return mod
 def all_ids():
     return sorted(f[2:-3].replace("_", "-") for f in os.listdir(DIR) if f.startswith("b_") and f.endswith(".py"))
+_ready = set()                 # modules whose materials were registered this build (files written later are ignored)
+def ready(bid): return bid in _ready and get(bid)
 def materials(M):
     for bid in all_ids():
         m = get(bid)
         if m and hasattr(m, "materials"):
             try: m.materials(M)
-            except Exception as e: print("BLDG MATERIALS FAILED", bid, repr(e))
+            except Exception as e: print("BLDG MATERIALS FAILED", bid, repr(e)); continue
+        if m: _ready.add(bid)

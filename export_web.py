@@ -17,7 +17,7 @@ SKIP = {"SC_inter", "SC_furn", "SC_partition", "SC_core", "SC_ceil", "SC_floor",
 # neighbourhood micro-detail that costs millions of faces but reads as texture in a browser: sash frames, shutters, chimney pots
 SKIP |= {"SC_c_trim", "SC_c_shutter0", "SC_c_shutter1", "SC_c_terracotta", "SC_lamp", "SC_lampw"}
 # micro-detail from the landmark / street / per-building modules (muntins, tracery, lenses, lettering, railings ...)
-MICRO_RE = re.compile(r"(muntin|baluster|tracery|bracket|dentil|modillion|crest|clockhand|lens|signtext|tactile|seal|oil|grate|rack|tire|button|_ped$|sigborder|screen|_iron|_cap$|_rail|blind|curtain)")
+MICRO_RE = re.compile(r"(muntin|baluster|tracery|bracket|dentil|modillion|crest|clockhand|lens|signtext|tactile|seal|oil|grate|rack|tire|button|_ped$|sigborder|screen|_iron|_cap$|_rail|blind|curtain|gutter|^c_ac$|irail|prail|^c_fan$|^c_vent$)")
 def _skip(name): return name in SKIP or bool(MICRO_RE.search(name[3:]))
 
 # ------------------------------------------------------------------ materials.json
