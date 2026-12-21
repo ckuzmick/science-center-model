@@ -1193,6 +1193,172 @@
   "rough": 0.4,
   "metal": 0.0
  },
+ "B266_20_Copper": {
+  "tex": "rust_coarse_01",
+  "size": 2.0,
+  "color": [
+   1.3271,
+   7.4593,
+   17.0067
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.17,
+   0.32,
+   0.25
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Sash": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.6,
+   0.6,
+   0.6
+  ],
+  "rough": 0.8,
+  "metal": 0.0
+ },
+ "B266_20_Granite": {
+  "tex": "granite_tile",
+  "size": 1.2,
+  "color": [
+   1.083,
+   1.0444,
+   1.0081
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.33,
+   0.32,
+   0.31
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Leaded": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.03,
+   0.03,
+   0.03
+  ],
+  "rough": 0.5,
+  "metal": 0.0
+ },
+ "B266_20_Brick": {
+  "tex": "brick_wall_02",
+  "size": 1.8,
+  "color": [
+   0.4252,
+   0.1698,
+   0.1296
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.27,
+   0.095,
+   0.06
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Oak": {
+  "tex": "painted_plaster_wall",
+  "size": 1.0,
+  "color": [
+   0.1318,
+   0.0703,
+   0.0352
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.09,
+   0.045,
+   0.022
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Roof_Flat": {
+  "tex": "concrete_floor_worn_001",
+  "size": 3.0,
+  "color": [
+   3.6599,
+   3.594,
+   3.7121
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.34,
+   0.34,
+   0.33
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Sandstone": {
+  "tex": "white_plaster_02",
+  "size": 1.4,
+  "color": [
+   0.9033,
+   0.7935,
+   0.6453
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.5,
+   0.42,
+   0.31
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Slate_Poly": {
+  "tex": "roof_slates_02",
+  "size": 1.6,
+  "color": [
+   0.1864,
+   0.1909,
+   0.2389
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.105,
+   0.1,
+   0.11
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B266_20_Paint": {
+  "tex": "painted_plaster_wall",
+  "size": 2.0,
+  "color": [
+   1.0545,
+   1.1097,
+   1.07
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.72,
+   0.71,
+   0.67
+  ],
+  "nor": true,
+  "roughMap": true
+ },
  "b266_21_cornice": {
   "tex": null,
   "size": 2.0,
@@ -1590,59 +1756,119 @@
   "metal": 0.0
  },
  "b299_6_conc": {
+  "tex": "concrete_floor_worn_001",
+  "size": 2.4,
+  "color": [
+   2.7449,
+   2.5898,
+   2.5646
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.255,
+   0.245,
+   0.228
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b299_6_concband": {
+  "tex": "concrete_floor_worn_001",
+  "size": 2.4,
+  "color": [
+   3.0679,
+   2.907,
+   2.8683
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.285,
+   0.275,
+   0.255
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b299_6_floor": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.36,
-   0.35,
-   0.32
+   0.3,
+   0.29,
+   0.27
   ],
-  "rough": 0.85,
+  "rough": 0.8,
   "metal": 0.0
+ },
+ "b299_6_glass": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.3,
+   0.38,
+   0.4
+  ],
+  "rough": 0.05,
+  "metal": 0.0,
+  "glass": true
  },
  "b299_6_interior": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.06,
-   0.06,
-   0.055
+   0.09,
+   0.085,
+   0.08
   ],
   "rough": 0.9,
   "metal": 0.0
+ },
+ "b299_6_metal": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.3,
+   0.31,
+   0.32
+  ],
+  "rough": 0.45,
+  "metal": 0.8
  },
  "b299_6_mull": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.1,
-   0.1,
-   0.1
+   0.045,
+   0.045,
+   0.045
   ],
   "rough": 0.4,
-  "metal": 0.7
+  "metal": 0.6
  },
- "b299_6_roofmetal": {
+ "b299_6_skyglass": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.42,
-   0.43,
-   0.44
+   0.3,
+   0.38,
+   0.4
   ],
-  "rough": 0.45,
-  "metal": 0.8
+  "rough": 0.05,
+  "metal": 0.0,
+  "glass": true
  },
- "b299_6_skylight": {
+ "b299_6_truss": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.6,
-   0.6,
-   0.6
+   0.7,
+   0.7,
+   0.68
   ],
-  "rough": 0.8,
-  "metal": 0.0
+  "rough": 0.5,
+  "metal": 0.2
  },
  "b318_10_brass": {
   "tex": null,
@@ -1732,67 +1958,486 @@
   "rough": 0.4,
   "metal": 0.0
  },
- "Holworthy_Brick": {
+ "Hollis_Rubbed_Brick": {
   "tex": "red_brick_03",
-  "size": 1.3,
+  "size": 0.9,
   "color": [
-   0.4797,
-   0.2196,
-   0.1691
+   0.7916,
+   0.427,
+   0.2875
   ],
   "rough": 0.8,
   "metal": 0.0,
   "target": [
-   0.2,
-   0.072,
-   0.05
+   0.33,
+   0.14,
+   0.085
   ],
   "nor": true,
   "roughMap": true
  },
- "Holworthy_Modillion": {
-  "tex": null,
-  "size": 2.0,
+ "Hollis_Brick": {
+  "tex": "red_brick_03",
+  "size": 1.25,
   "color": [
-   0.73,
-   0.72,
-   0.68
+   0.5997,
+   0.2806,
+   0.1961
   ],
-  "rough": 0.4,
-  "metal": 0.0
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.25,
+   0.092,
+   0.058
+  ],
+  "nor": true,
+  "roughMap": true
  },
- "Holworthy_Door": {
+ "Hollis_Door": {
   "tex": null,
   "size": 2.0,
   "color": [
+   0.035,
    0.06,
-   0.07,
-   0.06
+   0.045
   ],
   "rough": 0.3,
   "metal": 0.0
  },
- "Holworthy_Lintel": {
+ "Hollis_Lead": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.42,
-   0.38,
-   0.33
+   0.1,
+   0.1,
+   0.1
   ],
-  "rough": 0.8,
+  "rough": 0.6,
   "metal": 0.0
  },
- "Holworthy_Sash": {
+ "Hollis_Granite": {
+  "tex": "granite_tile",
+  "size": 1.2,
+  "color": [
+   1.1158,
+   1.077,
+   1.0081
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.34,
+   0.33,
+   0.31
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "Hollis_Sash": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.75,
-   0.74,
-   0.7
+   0.8,
+   0.79,
+   0.75
   ],
   "rough": 0.38,
   "metal": 0.0
+ },
+ "Hollis_Trim": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.78,
+   0.77,
+   0.73
+  ],
+  "rough": 0.45,
+  "metal": 0.0
+ },
+ "B318_13_Door": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.035,
+   0.05,
+   0.04
+  ],
+  "rough": 0.35,
+  "metal": 0.0
+ },
+ "B318_13_Flashing": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.16,
+   0.17,
+   0.17
+  ],
+  "rough": 0.5,
+  "metal": 0.6
+ },
+ "B318_13_Glass": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.3,
+   0.38,
+   0.4
+  ],
+  "rough": 0.05,
+  "metal": 0.0,
+  "glass": true
+ },
+ "B318_13_Interior": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.035,
+   0.03,
+   0.025
+  ],
+  "rough": 0.9,
+  "metal": 0.0
+ },
+ "B318_13_Louver": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.55,
+   0.55,
+   0.52
+  ],
+  "rough": 0.6,
+  "metal": 0.0
+ },
+ "B318_13_Sash": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.84,
+   0.83,
+   0.79
+  ],
+  "rough": 0.4,
+  "metal": 0.0
+ },
+ "B318_13_WhiteTrim": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.8,
+   0.79,
+   0.75
+  ],
+  "rough": 0.5,
+  "metal": 0.0
+ },
+ "B318_16_Bronze": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.06,
+   0.05,
+   0.034
+  ],
+  "rough": 0.38,
+  "metal": 0.9
+ },
+ "B318_16_Copper": {
+  "tex": "rust_coarse_01",
+  "size": 2.0,
+  "color": [
+   1.0148,
+   5.8276,
+   13.6054
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.13,
+   0.25,
+   0.2
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B318_16_Interior": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.03,
+   0.028,
+   0.025
+  ],
+  "rough": 0.9,
+  "metal": 0.0
+ },
+ "B318_16_Door": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.035,
+   0.05,
+   0.04
+  ],
+  "rough": 0.3,
+  "metal": 0.0
+ },
+ "B318_16_Glass": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.3,
+   0.38,
+   0.4
+  ],
+  "rough": 0.05,
+  "metal": 0.0,
+  "glass": true
+ },
+ "B318_16_Chelmsford_Granite": {
+  "tex": "granite_tile",
+  "size": 1.5,
+  "color": [
+   2.0676,
+   2.0235,
+   1.9187
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.63,
+   0.62,
+   0.59
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B318_16_Pedestal_Granite": {
+  "tex": "granite_tile",
+  "size": 0.8,
+  "color": [
+   1.3127,
+   1.2891,
+   1.2358
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.4,
+   0.395,
+   0.38
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B318_16_Sash": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.8,
+   0.79,
+   0.75
+  ],
+  "rough": 0.4,
+  "metal": 0.0
+ },
+ "B318_16_Slate": {
+  "tex": "roof_slates_02",
+  "size": 2.0,
+  "color": [
+   0.151,
+   0.1681,
+   0.2062
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.085,
+   0.088,
+   0.095
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B318_16_Granite_Trim": {
+  "tex": "granite_tile",
+  "size": 1.2,
+  "color": [
+   2.2317,
+   2.1867,
+   2.0813
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.68,
+   0.67,
+   0.64
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B318_16_Polished_Toe": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.8,
+   0.55,
+   0.3
+  ],
+  "rough": 0.18,
+  "metal": 1.0
+ },
+ "B318_16_White_Paint": {
+  "tex": "painted_plaster_wall",
+  "size": 2.0,
+  "color": [
+   1.0837,
+   1.141,
+   1.1019
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.74,
+   0.73,
+   0.69
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_17_brick": {
+  "tex": "red_brick_03",
+  "size": 0.9,
+  "color": [
+   0.5637,
+   0.2592,
+   0.1623
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.235,
+   0.085,
+   0.048
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_17_carved": {
+  "tex": "red_brick_03",
+  "size": 0.45,
+  "color": [
+   0.5037,
+   0.2287,
+   0.1522
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.21,
+   0.075,
+   0.045
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_17_door": {
+  "tex": "concrete_floor_worn_001",
+  "size": 1.0,
+  "color": [
+   0.8074,
+   0.4228,
+   0.2475
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.075,
+   0.04,
+   0.022
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_17_int": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.012,
+   0.011,
+   0.01
+  ],
+  "rough": 0.9,
+  "metal": 0.0
+ },
+ "b318_17_sash": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.055,
+   0.05,
+   0.04
+  ],
+  "rough": 0.45,
+  "metal": 0.0
+ },
+ "b318_17_stone": {
+  "tex": "concrete_wall_003",
+  "size": 1.6,
+  "color": [
+   0.2691,
+   0.1712,
+   0.1685
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.17,
+   0.085,
+   0.06
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_17_terracotta": {
+  "tex": "concrete_wall_003",
+  "size": 1.0,
+  "color": [
+   0.3482,
+   0.151,
+   0.1123
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.22,
+   0.075,
+   0.04
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_17_tile": {
+  "tex": "roof_slates_02",
+  "size": 2.0,
+  "color": [
+   0.444,
+   0.1623,
+   0.0977
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.25,
+   0.085,
+   0.045
+  ],
+  "nor": true,
+  "roughMap": true
  },
  "MassHall_RubbedBrick": {
   "tex": "red_brick_03",
@@ -2114,6 +2759,140 @@
   ],
   "rough": 0.4,
   "metal": 0.0
+ },
+ "b318_24_brick": {
+  "tex": "red_brick_03",
+  "size": 0.945,
+  "color": [
+   2.3987,
+   3.0497,
+   3.3818
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_24_copper": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.075,
+   0.15,
+   0.115
+  ],
+  "rough": 0.7,
+  "metal": 0.0
+ },
+ "b318_24_deck": {
+  "tex": "concrete_floor_worn_001",
+  "size": 3.0,
+  "color": [
+   3.2292,
+   3.1712,
+   3.2621
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.3,
+   0.3,
+   0.29
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_24_door": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.1,
+   0.07,
+   0.04
+  ],
+  "rough": 0.35,
+  "metal": 0.7
+ },
+ "b318_24_granite": {
+  "tex": "concrete_floor_worn_001",
+  "size": 2.0,
+  "color": [
+   4.3057,
+   4.1227,
+   4.1619
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.4,
+   0.39,
+   0.37
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_24_interior": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.03,
+   0.028,
+   0.025
+  ],
+  "rough": 0.9,
+  "metal": 0.0
+ },
+ "b318_24_lime": {
+  "tex": "white_plaster_02",
+  "size": 1.5,
+  "color": [
+   1.084,
+   1.058,
+   0.9992
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.6,
+   0.56,
+   0.48
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "b318_24_sash": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.035,
+   0.045,
+   0.04
+  ],
+  "rough": 0.4,
+  "metal": 0.0
+ },
+ "b318_24_stone": {
+  "tex": "white_plaster_02",
+  "size": 1.5,
+  "color": [
+   1.1382,
+   1.1147,
+   1.0408
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.63,
+   0.59,
+   0.5
+  ],
+  "nor": true,
+  "roughMap": true
  },
  "B318_25_Brick": {
   "tex": "red_brick_03",
@@ -2718,132 +3497,99 @@
   "rough": 0.35,
   "metal": 0.6
  },
- "Ctx_Brick_Common": {
-  "tex": "brick_wall_02",
-  "size": 1.34,
+ "b328_1_ashlar": {
+  "tex": "white_plaster_02",
+  "size": 1.8,
   "color": [
-   0.3465,
-   0.1787,
-   0.1512
+   1.084,
+   1.0674,
+   1.02
   ],
   "rough": 0.8,
   "metal": 0.0,
   "target": [
-   0.22,
-   0.1,
-   0.07
+   0.6,
+   0.565,
+   0.49
   ],
   "nor": true,
   "roughMap": true
  },
- "b328_1_frame": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.035,
-   0.03,
-   0.025
-  ],
-  "rough": 0.35,
-  "metal": 0.6
- },
- "b328_1_mech": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.48,
-   0.49,
-   0.48
-  ],
-  "rough": 0.5,
-  "metal": 0.4
- },
- "b328_1_mull": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.035,
-   0.03,
-   0.025
-  ],
-  "rough": 0.35,
-  "metal": 0.6
- },
- "b328_1_panel": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.2,
-   0.3,
-   0.34
-  ],
-  "rough": 0.4,
-  "metal": 0.3
- },
- "b328_2_door": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.12,
-   0.08,
-   0.05
-  ],
-  "rough": 0.4,
-  "metal": 0.0
- },
- "b328_2_frame": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.07,
-   0.06,
-   0.05
-  ],
-  "rough": 0.35,
-  "metal": 0.6
- },
- "b328_2_mech": {
+ "b328_1_canopy": {
   "tex": null,
   "size": 2.0,
   "color": [
    0.62,
    0.63,
-   0.62
+   0.64
+  ],
+  "rough": 0.35,
+  "metal": 0.8
+ },
+ "b328_1_conc": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.38,
+   0.36,
+   0.32
+  ],
+  "rough": 0.82,
+  "metal": 0.0
+ },
+ "b328_1_concsoffit": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.3,
+   0.285,
+   0.26
+  ],
+  "rough": 0.82,
+  "metal": 0.0
+ },
+ "b328_1_door": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.05,
+   0.045,
+   0.04
+  ],
+  "rough": 0.3,
+  "metal": 0.8
+ },
+ "b328_1_frame": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.045,
+   0.035,
+   0.028
+  ],
+  "rough": 0.35,
+  "metal": 0.7
+ },
+ "b328_1_mech": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.52,
+   0.53,
+   0.52
   ],
   "rough": 0.5,
   "metal": 0.4
  },
- "b328_2_mullion": {
+ "b328_1_roof": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.07,
-   0.06,
-   0.05
-  ],
-  "rough": 0.35,
-  "metal": 0.6
- },
- "b328_2_roof": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.42,
-   0.42,
-   0.4
+   0.21,
+   0.21,
+   0.205
   ],
   "rough": 0.7,
-  "metal": 0.0
- },
- "b328_2_stone": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.62,
-   0.58,
-   0.52
-  ],
-  "rough": 0.8,
   "metal": 0.0
  },
  "B333_1_Fogg_Brick": {
@@ -2956,49 +3702,140 @@
   "nor": true,
   "roughMap": true
  },
- "B333_2_BoardConcrete": {
+ "B333_2_Aerateur": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.5,
-   0.49,
-   0.46
+   0.11,
+   0.115,
+   0.12
   ],
-  "rough": 0.85,
-  "metal": 0.0
+  "rough": 0.55,
+  "metal": 0.3
+ },
+ "B333_2_Concrete": {
+  "tex": "concrete_floor_worn_001",
+  "size": 3.0,
+  "color": [
+   3.8751,
+   3.7526,
+   3.7682
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.36,
+   0.355,
+   0.335
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B333_2_Deck": {
+  "tex": "concrete_floor_worn_001",
+  "size": 2.0,
+  "color": [
+   3.8751,
+   3.7527,
+   3.8245
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.36,
+   0.355,
+   0.34
+  ],
+  "nor": true,
+  "roughMap": true
  },
  "B333_2_Door": {
   "tex": null,
   "size": 2.0,
   "color": [
-   0.55,
-   0.12,
-   0.06
-  ],
-  "rough": 0.4,
-  "metal": 0.0
- },
- "B333_2_FinConcrete": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.53,
-   0.52,
-   0.49
-  ],
-  "rough": 0.85,
-  "metal": 0.0
- },
- "B333_2_Mullion": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.07,
-   0.07,
-   0.07
+   0.05,
+   0.05,
+   0.055
   ],
   "rough": 0.35,
+  "metal": 0.5
+ },
+ "B333_2_FinConcrete": {
+  "tex": "concrete_floor_worn_001",
+  "size": 2.4,
+  "color": [
+   4.0904,
+   3.964,
+   3.9933
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.38,
+   0.375,
+   0.355
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B333_2_SteelFrame": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.045,
+   0.047,
+   0.05
+  ],
+  "rough": 0.4,
   "metal": 0.6
+ },
+ "B333_2_Glass": {
+  "tex": null,
+  "size": 2.0,
+  "color": [
+   0.3,
+   0.38,
+   0.4
+  ],
+  "rough": 0.05,
+  "metal": 0.0,
+  "glass": true
+ },
+ "B333_2_RoofPlanting": {
+  "tex": "leafy_grass",
+  "size": 2.0,
+  "color": [
+   0.2857,
+   0.4747,
+   0.4859
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.09,
+   0.11,
+   0.05
+  ],
+  "nor": true,
+  "roughMap": true
+ },
+ "B333_2_RoofGravel": {
+  "tex": "gravel_concrete",
+  "size": 2.0,
+  "color": [
+   1.0166,
+   1.2544,
+   1.55
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.3,
+   0.29,
+   0.27
+  ],
+  "nor": true,
+  "roughMap": true
  },
  "B333_7_Brass": {
   "tex": null,
@@ -3843,6 +4680,24 @@
   ],
   "rough": 0.8,
   "metal": 0.0
+ },
+ "Ctx_Brick_Common": {
+  "tex": "brick_wall_02",
+  "size": 1.34,
+  "color": [
+   0.3465,
+   0.1787,
+   0.1512
+  ],
+  "rough": 0.8,
+  "metal": 0.0,
+  "target": [
+   0.22,
+   0.1,
+   0.07
+  ],
+  "nor": true,
+  "roughMap": true
  },
  "b357_8_cornice": {
   "tex": null,
@@ -5995,24 +6850,6 @@
   "metal": 0.0,
   "glass": true
  },
- "Roof_Tile_Red": {
-  "tex": "roof_slates_02",
-  "size": 2.2,
-  "color": [
-   0.3552,
-   0.1241,
-   0.0868
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.2,
-   0.065,
-   0.04
-  ],
-  "nor": true,
-  "roughMap": true
- },
  "Channel_Glass": {
   "tex": null,
   "size": 2.0,
@@ -6333,17 +7170,6 @@
   "nor": true,
   "roughMap": true
  },
- "LM_Clock_Dial": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.72,
-   0.7,
-   0.62
-  ],
-  "rough": 0.35,
-  "metal": 0.0
- },
  "LM_Copper_Verdigris": {
   "tex": "rust_coarse_01",
   "size": 2.0,
@@ -6414,18 +7240,6 @@
   "nor": true,
   "roughMap": true
  },
- "LM_Leaded_Glass": {
-  "tex": null,
-  "size": 2.0,
-  "color": [
-   0.3,
-   0.38,
-   0.4
-  ],
-  "rough": 0.05,
-  "metal": 0.0,
-  "glass": true
- },
  "LM_Limestone": {
   "tex": "white_plaster_02",
   "size": 1.6,
@@ -6444,78 +7258,6 @@
   "nor": true,
   "roughMap": true
  },
- "LM_MemHall_Brick": {
-  "tex": "brick_wall_02",
-  "size": 1.8,
-  "color": [
-   0.4252,
-   0.1698,
-   0.1296
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.27,
-   0.095,
-   0.06
-  ],
-  "nor": true,
-  "roughMap": true
- },
- "LM_Oak_Door": {
-  "tex": "painted_plaster_wall",
-  "size": 1.0,
-  "color": [
-   0.1318,
-   0.0703,
-   0.0352
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.09,
-   0.045,
-   0.022
-  ],
-  "nor": true,
-  "roughMap": true
- },
- "LM_Roof_Flat": {
-  "tex": "concrete_floor_worn_001",
-  "size": 3.0,
-  "color": [
-   3.6599,
-   3.594,
-   3.7121
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.34,
-   0.34,
-   0.33
-  ],
-  "nor": true,
-  "roughMap": true
- },
- "LM_Sandstone_Buff": {
-  "tex": "white_plaster_02",
-  "size": 1.4,
-  "color": [
-   0.9033,
-   0.7935,
-   0.6453
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.5,
-   0.42,
-   0.31
-  ],
-  "nor": true,
-  "roughMap": true
- },
  "LM_Slate_Grey": {
   "tex": "roof_slates_02",
   "size": 1.6,
@@ -6530,42 +7272,6 @@
    0.1,
    0.1,
    0.11
-  ],
-  "nor": true,
-  "roughMap": true
- },
- "LM_Slate_Polychrome": {
-  "tex": "roof_slates_02",
-  "size": 1.6,
-  "color": [
-   0.1864,
-   0.1909,
-   0.2389
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.105,
-   0.1,
-   0.11
-  ],
-  "nor": true,
-  "roughMap": true
- },
- "LM_Chelmsford_Granite": {
-  "tex": "granite_tile",
-  "size": 1.6,
-  "color": [
-   1.5425,
-   1.5013,
-   1.4308
-  ],
-  "rough": 0.8,
-  "metal": 0.0,
-  "target": [
-   0.47,
-   0.46,
-   0.44
   ],
   "nor": true,
   "roughMap": true
