@@ -648,7 +648,8 @@ def site():
     """Surroundings from the Cambridge GIS basemap (sc_site.py)."""
     global SITE_DATA
     import sc_site; importlib.reload(sc_site)
-    SITE_DATA = sc_site.build(B, M, GROUND_CAMS if SITE else [])
+    import walk
+    SITE_DATA = sc_site.build(B, M, (GROUND_CAMS + [tuple(c[1][:2]) for c in walk.cams()]) if SITE else [])
 
 def place_assets():
     """Instance scanned vegetation / boulders (Poly Haven CC0) as collection instances."""
@@ -687,6 +688,7 @@ def place_assets():
         return lib[n]
     holder = bpy.data.collections.new("Site"); bpy.context.scene.collection.children.link(holder)
     def put(n, x, y, height=None, scale=None, rot=0.0, z=0.0):
+        if sc_site.far(x, y): return                                     # SC_FOCUS quick build
         c = load(n)
         if c is None: return
         k = scale if scale else height / c["height"]
@@ -954,11 +956,15 @@ cams = [
     cam("35_yard_aerial", (-106, -318, 70), (-160, -190, 8), 35),
     cam("36_univ_hall", (-74, -228, 1.65), (-107, -209, 1.65), 22, 0.22),
 ]
+import walk as _walk                                                     # walk/w_*.py review cameras (names start with 5)
+cams += [cam(n, tuple(l), tuple(t), lens, sh) for (n, l, t, lens, sh) in _walk.cams()]
 os.makedirs(os.path.join(HERE, "renders"), exist_ok=True)
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "science_center.blend"))
+OUTDIR = os.environ.get("SC_OUT") or os.path.join(HERE, "renders")    # SC_OUT: write renders elsewhere and skip saving the .blend
+os.makedirs(OUTDIR, exist_ok=True)
+if not os.environ.get("SC_OUT"): bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "science_center.blend"))
 for c in cams:
     if CAMS and not any(c.name.startswith(k) for k in CAMS): continue
     sc.camera = c
-    sc.render.filepath = os.path.join(HERE, "renders", ("" if final else "preview_") + c.name + ".png")
+    sc.render.filepath = os.path.join(OUTDIR, ("" if final else "preview_") + c.name + ".png")
     bpy.ops.render.render(write_still=True)
     print("RENDERED", sc.render.filepath)

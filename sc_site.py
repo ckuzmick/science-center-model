@@ -22,6 +22,11 @@ def _plugin(name):                                       # optional detail modul
         return None
 LMK = _plugin("sc_landmarks"); STREET = _plugin("sc_street")
 import bldg as BLDG
+import walk as WALK
+_F = os.environ.get("SC_FOCUS")                          # "x,y,r": quick partial build, only things within r metres of (x, y)
+FOCUS = tuple(float(v) for v in _F.split(",")) if _F else None
+def far(x, y):
+    return bool(FOCUS) and math.hypot(x - FOCUS[0], y - FOCUS[1]) > FOCUS[2]
 
 def _h(s):                                               # stable per-feature hash in [0,1)
     return (sum(ord(c) * (i + 7) for i, c in enumerate(str(s))) * 2654435761 % 2 ** 32) / 2 ** 32
@@ -1338,6 +1343,7 @@ def buildings(B, rnd):
         if len(P) < 3 or abs(area(P)) < 6: continue
         cx = sum(p[0] for p in P) / len(P); cy = sum(p[1] for p in P) / len(P)
         if in_sc(cx, cy) or not region.inside(cx, cy, -20): continue
+        if far(cx, cy): continue
         bid = r.get("BldgID") or str((round(cx), round(cy))); hsh = _h(bid); LM = LANDMARKS.get(bid, {})
         if BLDG.ready(bid):                                              # per-building hand-modelled module (bldg/b_<id>.py)
             try:
@@ -1662,9 +1668,11 @@ def build(B, M, cams_ground):
     if LMK: LMK.materials(M)
     BLDG.materials(M)
     if STREET: STREET.materials(M)
+    WALK.materials(M)
     rnd = random.Random(1636)
     ground(B); walls_fences(B); buildings(B, rnd)
     extra = STREET.build(B, SITE) if STREET else []                    # markings, signals, signs (geometry) + instanced props
+    extra = (extra or []) + WALK.build(B, SITE)                         # walk/w_*.py: hand-detailed streetscape along the Science Center -> CRLS walk
     far_trees = far_field(B, rnd)
     return {"trees": tree_list(), "far_trees": far_trees, "furniture": street_furniture() + plaza_furniture() + (extra or []),
             "grass": grass_points(cams_ground)}
