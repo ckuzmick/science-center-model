@@ -106,12 +106,30 @@ def describe(mat):
             d["color"] = [round(v, 4) for v in n.inputs["Color1"].default_value[:3]]; break
     return d
 
+# materials whose colour comes from per-building attributes (Cycles only): give the browser a representative colour
+WEB_COLOR = {
+    "Ctx_Brick_Harvard": (0.235, 0.085, 0.055), "Ctx_Brick_Dark": (0.17, 0.065, 0.045), "Ctx_Brick_Common": (0.22, 0.10, 0.07),
+    "Ctx_Precast_Modern": (0.45, 0.43, 0.40), "Ctx_Roof_Membrane": (0.33, 0.33, 0.32),
+    "Ctx_Clapboard_Light": (0.62, 0.60, 0.55), "Ctx_Clapboard_Blue": (0.24, 0.32, 0.40), "Ctx_Clapboard_Earth": (0.38, 0.30, 0.22),
+    "Ctx_Clapboard_White": (0.75, 0.75, 0.72), "Ctx_Roof_Slate": (0.11, 0.11, 0.12), "Ctx_Roof_Asphalt_Shingle": (0.14, 0.13, 0.12),
+    "Ctx_Shingle_Siding": (0.33, 0.26, 0.19), "Ctx_Cornice": (0.70, 0.69, 0.65), "Ctx_Mullion": (0.10, 0.10, 0.11),
+    "Ctx_Porch_Deck": (0.55, 0.53, 0.50), "Ctx_Roof_Ridge_Cap": (0.12, 0.12, 0.12), "Ctx_Sash_Paint": (0.75, 0.74, 0.70),
+    "Ctx_Shop_Sign": (0.08, 0.12, 0.10), "Door_Paint": (0.10, 0.12, 0.10),
+}
+def web_fix(name, d):
+    t = WEB_COLOR.get(name)
+    if not t: return d
+    mean = MEANS.get(d.get("tex") or "")
+    d["target"] = list(t)
+    d["color"] = [round(c / max(m, 1e-3), 4) for c, m in zip(t, mean)] if mean else list(t)
+    return d
+
 objs = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("SC_") and not _skip(o.name)
         and len(o.data.polygons) > 0]
 mats = {}
 for o in objs:
     for m in o.data.materials:
-        if m and m.name not in mats: mats[m.name] = describe(m)
+        if m and m.name not in mats: mats[m.name] = web_fix(m.name, describe(m))
 json.dump(mats, open(os.path.join(MODELS, "materials.json"), "w"), indent=1)
 print("MATERIALS", len(mats))
 

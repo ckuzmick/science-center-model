@@ -208,6 +208,10 @@ export function buildProps(list: Instance[]): THREE.Group {
   return group;
 }
 
+const SKIN: [number, number, number][] = [[0.60, 0.40, 0.30], [0.45, 0.28, 0.18], [0.25, 0.14, 0.08], [0.12, 0.07, 0.04], [0.55, 0.36, 0.24]];
+const HAIR: [number, number, number][] = [[0.02, 0.015, 0.01], [0.06, 0.03, 0.015], [0.15, 0.08, 0.03], [0.35, 0.25, 0.12], [0.3, 0.3, 0.3]];
+const CLOTH: [number, number, number][] = [[0.02, 0.025, 0.05], [0.015, 0.015, 0.015], [0.2, 0.2, 0.2], [0.05, 0.08, 0.15], [0.7, 0.7, 0.68],
+  [0.35, 0.28, 0.18], [0.5, 0.05, 0.04], [0.06, 0.15, 0.07], [0.6, 0.45, 0.1], [0.1, 0.17, 0.3]];
 const CAR_PAINT: [number, number, number][] = [
   [0.80, 0.80, 0.78], [0.80, 0.80, 0.78], [0.02, 0.02, 0.02], [0.02, 0.02, 0.025], [0.45, 0.46, 0.47], [0.30, 0.31, 0.32],
   [0.12, 0.12, 0.13], [0.03, 0.06, 0.16], [0.35, 0.02, 0.02], [0.05, 0.12, 0.06], [0.40, 0.33, 0.22],
@@ -236,12 +240,20 @@ export async function loadAssetProps(list: Instance[], loader: { loadAsync(url: 
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
       const paint = mats.some((m) => /paint/i.test(m.name)) && !/taxi|bus/.test(asset);
       if (paint) mats.forEach((m) => { if (/paint/i.test(m.name)) (m as THREE.MeshStandardMaterial).color.set(1, 1, 1); });
+      // people: clothing / skin / hair colours are per-instance random in Cycles; pick from palettes here
+      const pplKind = asset.startsWith("ppl_") ? (mats.map((m) => m.name).find((n) => /PPL_/.test(n)) ?? "") : "";
+      const pal = /Skin/.test(pplKind) ? SKIN : /Hair/.test(pplKind) ? HAIR : /Eye|Sole/.test(pplKind) ? null : pplKind ? CLOTH : null;
+      if (pal) mats.forEach((m) => (m as THREE.MeshStandardMaterial).color.set(1, 1, 1));
       const im = new THREE.InstancedMesh(geom, mesh.material, items.length);
       im.castShadow = true; im.receiveShadow = true;
       const col = new THREE.Color();
       items.forEach((it, i) => {
         p.set(it.p[0], it.p[1], it.p[2]); q.setFromAxisAngle(up, it.r); s.setScalar(it.s);
         m4.compose(p, q, s); im.setMatrixAt(i, m4);
+        if (pal) {
+          const c = pal[Math.abs(Math.round(it.p[0] * 17 + it.p[2] * 29 + pplKind.length * 5)) % pal.length];
+          im.setColorAt(i, col.setRGB(c[0], c[1], c[2], THREE.LinearSRGBColorSpace));
+        }
         if (paint) {
           const c = CAR_PAINT[Math.abs(Math.round(it.p[0] * 13 + it.p[2] * 7)) % CAR_PAINT.length];
           im.setColorAt(i, col.setRGB(c[0], c[1], c[2], THREE.LinearSRGBColorSpace));
