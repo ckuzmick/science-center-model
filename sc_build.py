@@ -6,7 +6,7 @@ Local frame: +X building east, +Y building north (building north is 15.5 deg wes
 import bpy, bmesh, math, random, sys, os
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-EXPOSURE = 0.15
+EXPOSURE = 0.75
 import importlib, sc_lib; importlib.reload(sc_lib)
 from sc_lib import *
 
@@ -872,8 +872,8 @@ sc.cycles.max_bounces = 8; sc.cycles.transparent_max_bounces = 24; sc.cycles.cau
 sc.cycles.sample_clamp_indirect = 6.0; sc.cycles.blur_glossy = 1.0
 sc.render.use_persistent_data = True                         # BVH + textures stay loaded between cameras
 sc.render.resolution_x, sc.render.resolution_y = (3840, 2160) if final else (1280, 720)
-sc.view_settings.view_transform = "AgX"; sc.view_settings.look = "AgX - Medium High Contrast"
-sc.view_settings.exposure = EXPOSURE + EXPO_ADJ
+sc.view_settings.view_transform = "AgX"; sc.view_settings.look = os.environ.get("SC_LOOK", "AgX - Base Contrast")
+sc.view_settings.exposure = EXPOSURE + EXPO_ADJ + float(os.environ.get("SC_EXPO", "0"))
 sc.render.image_settings.file_format = "PNG"
 
 def compositor():
