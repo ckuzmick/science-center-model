@@ -1,4 +1,3 @@
-import sc_site_v1
 """398-3: Charles Square / Charles Hotel complex block (1985), Bennett St & Eliot St, west of Harvard Square.
 Post-modern red-brick mid-rise: limestone-clad base storey, punched double-hung windows with stone sills and
 soldier-course lintels, cast-stone belt courses, stone cornice and parapet with coping, curved corner following the
@@ -33,7 +32,7 @@ def build(B, r, P, He, Ht):
         if L > 0.05: edges.append((F, L))
     front = max(range(len(edges)), key=lambda k: edges[k][1])
     for k, (F, L) in enumerate(edges):
-        rows = sc_site_v1.facade(B, F, L, He, S, rnd, 0.0, door=(k == front or L > 30), plinth=True)
+        rows = sc_site.facade(B, F, L, He, S, rnd, 0.0, door=(k == front or L > 30), plinth=True)
         if L > 1.0:
             # cast-stone base course above the ground storey + sill band at top storey
             B.fbox(PFX + "base", F, -0.04, L + 0.04, 0.0, 0.08, 4.25, 4.55)

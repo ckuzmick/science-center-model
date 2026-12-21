@@ -1,4 +1,3 @@
-import sc_site_v1
 """438-2: Harvard river house wing south of the Square (neo-Georgian, Coolidge Shepley Bulfinch & Abbott c.1930):
 red Flemish-bond brick, limestone water table / belt course / cornice, 12-over-12 sash, slate hip roof with
 shed dormers, end chimneys, white wood cupola-less ridge, arched entrances with limestone surrounds."""
@@ -41,7 +40,7 @@ def build(B, r, P, He, Ht):
         a, b = P[i], P[(i + 1) % n]
         F, L = Frame.between(a, b)
         if L < 0.05: continue
-        sc_site_v1.facade(B, F, L, He, S, rnd, door=(L > 14 and (i == longest or i % 4 == 1)))
+        sc_site.facade(B, F, L, He, S, rnd, door=(L > 14 and (i == longest or i % 4 == 1)))
         # limestone frieze + white wood modillion cornice
         B.fbox("c_lime", F, -0.03, L + 0.03, 0.0, 0.06, He - 0.9, He - 0.55)
         B.fbox(C, F, -0.08, L + 0.08, 0.0, 0.18, He - 0.55, He - 0.3)

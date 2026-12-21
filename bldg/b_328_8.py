@@ -1,4 +1,3 @@
-import sc_site_v1
 """328-8: Adams House (Westmorly Court / Randolph Hall block), Bow-Plympton-Linden St, Harvard.
 Gold Coast-era (1898-1902) five-storey red-brick dormitory with rounded corner bays: granite water table,
 limestone belt courses, flat-arched stone lintels and sills over double-hung sash, a modillioned limestone
@@ -32,7 +31,7 @@ def build(B, r, P, He, Ht):
     S.update(mun=(3, 2), lintel="keystone", belts=True, quoins=False, fire=False, ac=0.03)
     for F, L in edges:
         ent = L >= longest and L > 12
-        sc_site_v1.facade(B, F, L, He, S, rnd, door=ent)
+        sc_site.facade(B, F, L, He, S, rnd, door=ent)
         if L < 2.4:                                              # rounded bays: granite base + belt course still wrap
             B.fbox("g_curb", F, -0.04, L + 0.04, 0.0, 0.07, 0.0, 0.65)
         # entablature: limestone frieze, modillions, projecting corona, copper gutter
